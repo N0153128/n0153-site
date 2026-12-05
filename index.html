@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N0153 – Websites for local businesses in Cambridgeshire</title>
+<meta name="description" content="Simple, fast websites for small businesses in Cambridgeshire. Built, hosted and looked after for you. Free homepage mock-up before you pay anything.">
+<meta name="theme-color" content="#040507">
+<style>
+  :root {
+    --bg: #040507;
+    --bg-2: #080a0e;
+    --card: #0c0f14;
+    --line: rgba(255,255,255,.06);
+    --text: #e4e8ee;
+    --muted: #8792a3;
+    --lime: #c6f432;
+    --lime-ink: #040507;
+    --violet: #8b7bff;
+    --light: #07090c;
+    --light-card: #0c0f14;
+    --light-ink: #e4e8ee;
+    --light-muted: #8792a3;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(4,5,7,.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .logo { font-weight: 800; font-size: 19px; letter-spacing: .02em; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .logo-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--lime); color: var(--lime-ink); display: grid; place-items: center; font-size: 14px; font-weight: 900; }
+  .logo span.dot { color: var(--lime); }
+  nav { display: flex; align-items: center; gap: 26px; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 15px; transition: color .2s; }
+  nav a:hover { color: var(--text); }
+  nav a.nav-cta { color: var(--lime-ink); background: var(--lime); padding: 9px 16px; border-radius: 999px; font-weight: 700; }
+  nav a.nav-cta:hover { color: var(--lime-ink); filter: brightness(1.05); }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; overflow: hidden; padding: 96px 0 110px; }
+  .hero::before, .hero::after {
+    content: ""; position: absolute; border-radius: 50%; filter: blur(90px); opacity: .35; pointer-events: none;
+  }
+  .hero::before { width: 520px; height: 520px; background: radial-gradient(circle, rgba(139,123,255,.75), transparent 65%); top: -160px; right: -120px; }
+  .hero::after  { width: 460px; height: 460px; background: radial-gradient(circle, rgba(198,244,50,.35), transparent 65%); bottom: -220px; left: -140px; }
+  .grid-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
+  }
+  .hero .wrap > * { min-width: 0; }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line); background: rgba(255,255,255,.04);
+    padding: 7px 14px; border-radius: 999px; font-size: 13px; color: var(--muted); margin-bottom: 24px;
+  }
+  .pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(198,244,50,.18); }
+
+  h1 { font-size: clamp(40px, 5.6vw, 66px); line-height: 1.02; margin: 0 0 22px; letter-spacing: -.035em; font-weight: 800; }
+  .grad { background: linear-gradient(92deg, var(--lime), #7ef0c4 45%, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 520px; margin: 0 0 34px; }
+
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--lime); color: var(--lime-ink); text-decoration: none; font-weight: 700;
+    padding: 15px 24px; border-radius: 999px; transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 10px 30px -10px rgba(198,244,50,.6);
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -10px rgba(198,244,50,.75); }
+  .btn-ghost { background: rgba(255,255,255,.05); color: var(--text); border: 1px solid var(--line); box-shadow: none; }
+  .btn-ghost:hover { box-shadow: none; background: rgba(255,255,255,.09); }
+  .arrow { transition: transform .2s; }
+  .btn:hover .arrow { transform: translateX(3px); }
+
+  .checks { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 30px; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
+  .checks li::before { content: "✓"; color: var(--lime); font-weight: 800; margin-right: 8px; }
+
+  /* browser mock-up */
+  .browser {
+    position: relative; border-radius: 16px; background: #0e0d0c; overflow: hidden;
+    border: 1px solid rgba(255,255,255,.14);
+    box-shadow: 0 40px 80px -30px rgba(0,0,0,.8), 0 0 0 8px rgba(255,255,255,.03);
+    transform: perspective(1400px) rotateY(-9deg) rotateX(4deg);
+  }
+  .bar { display: flex; align-items: center; gap: 7px; padding: 12px 14px; background: #15181d; }
+  .bar b { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+  .bar b:nth-child(2) { background: #febc2e; } .bar b:nth-child(3) { background: #28c840; }
+  .url { margin-left: 12px; flex: 1; background: #0a0c10; border-radius: 7px; font-size: 12px; color: #7d8696; padding: 5px 12px; }
+  .site { color: #e9e1d6; background: #141210; }
+  .site-hero { padding: 30px 26px 26px; background: linear-gradient(135deg, #1d1a17, #3a2f25); color: #f6eee4; }
+  .site-hero small { letter-spacing: .18em; font-size: 10px; opacity: .7; }
+  .site-hero h4 { font-family: Georgia, "Times New Roman", serif; font-size: 30px; margin: 6px 0 6px; font-weight: 700; }
+  .site-hero p { margin: 0 0 16px; font-size: 13px; opacity: .8; }
+  .site-btn { display: inline-block; background: #e0b46b; color: #1d1a17; font-size: 12px; font-weight: 700; padding: 8px 14px; border-radius: 6px; }
+  .site-body { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 16px 26px 22px; }
+  .site-body div { border: 1px solid #2c2620; border-radius: 8px; padding: 10px; font-size: 11px; color: #a39482; }
+  .site-body strong { display: block; color: #f1e6d6; font-size: 15px; }
+  .float {
+    position: absolute; right: -14px; bottom: -22px;
+    background: var(--card); color: var(--text); border: 1px solid var(--line);
+    border-radius: 14px; padding: 12px 16px; font-size: 13px;
+    box-shadow: 0 20px 40px -14px rgba(0,0,0,.7);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .float i { width: 30px; height: 30px; border-radius: 9px; background: var(--lime); color: var(--lime-ink); display: grid; place-items: center; font-style: normal; font-weight: 900; }
+  .float span { color: var(--muted); display: block; font-size: 12px; }
+  .mock-wrap { position: relative; }
+
+  /* ---------- marquee strip ---------- */
+  .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg-2); overflow: hidden; white-space: nowrap; }
+  .track { display: inline-flex; gap: 48px; padding: 18px 0; animation: scroll 40s linear infinite; font-weight: 700; color: var(--muted); font-size: 15px; letter-spacing: .02em; }
+  .track span::after { content: "✦"; color: var(--lime); margin-left: 48px; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* ---------- sections ---------- */
+  section { padding: 104px 0; }
+  .light { background: var(--light); color: var(--light-ink); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .kicker { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--violet); margin: 0 0 14px; }
+  .light .kicker { color: var(--violet); }
+  h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.08; margin: 0 0 16px; letter-spacing: -.03em; font-weight: 800; }
+  .sub { color: var(--muted); margin: 0 0 52px; max-width: 580px; font-size: 18px; }
+  .light .sub { color: var(--light-muted); }
+
+  /* bento */
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+  .tile { background: var(--light-card); border-radius: var(--radius); padding: 30px; border: 1px solid var(--line); transition: transform .25s, box-shadow .25s; }
+  .tile:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -28px rgba(0,0,0,.9); border-color: rgba(255,255,255,.12); }
+  .tile h3 { margin: 18px 0 8px; font-size: 21px; letter-spacing: -.01em; }
+  .tile p { margin: 0; color: var(--light-muted); font-size: 16px; }
+  .t-a { grid-column: span 4; background: #000; color: var(--text); border: 1px solid rgba(198,244,50,.18); position: relative; overflow: hidden; }
+  .t-a p { color: var(--muted); max-width: 420px; }
+  .t-a::after { content: ""; position: absolute; width: 300px; height: 300px; right: -80px; top: -80px; border-radius: 50%; background: radial-gradient(circle, rgba(198,244,50,.35), transparent 65%); }
+  .t-b { grid-column: span 2; }
+  .t-c { grid-column: span 3; }
+  .t-d { grid-column: span 3; }
+  .ico { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; font-size: 22px; background: rgba(139,123,255,.14); }
+  .t-a .ico { background: var(--lime); }
+  .phone-row { display: flex; gap: 10px; margin-top: 22px; position: relative; z-index: 1; }
+  .phone-row div { flex: 1; height: 72px; border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); }
+  .phone-row div:first-child { background: linear-gradient(135deg, rgba(198,244,50,.35), rgba(139,123,255,.35)); }
+
+  /* steps */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .step { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px 28px 30px; }
+  .num { font-size: 64px; font-weight: 800; line-height: 1; letter-spacing: -.05em; background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .step h3 { margin: 14px 0 8px; font-size: 21px; }
+  .step p { margin: 0; color: var(--muted); font-size: 16px; }
+  .step .free { position: absolute; top: 22px; right: 22px; font-size: 12px; font-weight: 800; background: var(--lime); color: var(--lime-ink); padding: 4px 10px; border-radius: 999px; }
+
+  /* pricing */
+  .prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+  .plan { background: var(--light-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px 28px; display: flex; flex-direction: column; }
+  .plan .name { font-weight: 700; font-size: 15px; color: var(--light-muted); }
+  .plan .price { font-size: 52px; font-weight: 800; letter-spacing: -.04em; margin: 10px 0 6px; line-height: 1; }
+  .plan .price small { font-size: 16px; font-weight: 600; color: var(--light-muted); letter-spacing: 0; }
+  .plan p { color: var(--light-muted); margin: 0 0 20px; font-size: 16px; }
+  .plan ul { list-style: none; padding: 0; margin: 0 0 26px; font-size: 15px; flex: 1; }
+  .plan li { padding: 8px 0; border-top: 1px solid var(--line); }
+  .plan li::before { content: "✓"; color: var(--violet); font-weight: 800; margin-right: 10px; }
+  .plan a { text-align: center; text-decoration: none; font-weight: 700; padding: 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); transition: background .2s; }
+  .plan a:hover { background: rgba(255,255,255,.06); }
+  .plan.hot { background: #000; color: var(--text); border: 1px solid rgba(198,244,50,.3); transform: translateY(-10px); box-shadow: 0 30px 60px -30px rgba(198,244,50,.25); position: relative; }
+  .plan.hot .name, .plan.hot p, .plan.hot .price small { color: var(--muted); }
+  .plan.hot li { border-color: rgba(255,255,255,.08); }
+  .plan.hot li::before { color: var(--lime); }
+  .plan.hot a { background: var(--lime); color: var(--lime-ink); border: none; }
+  .badge { position: absolute; top: -13px; left: 28px; background: var(--violet); color: #fff; font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px; letter-spacing: .04em; }
+
+  /* examples */
+  .examples { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .ex { display: block; text-decoration: none; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; transition: transform .25s; }
+  .ex:hover { transform: translateY(-4px); }
+  .shot { position: relative; border-radius: 12px; overflow: hidden; background: #0e1116; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 20px 40px -24px rgba(0,0,0,.9); }
+  .shot .mbar { display: flex; align-items: center; gap: 5px; padding: 8px 10px; background: #15181d; }
+  .shot .mbar b { width: 8px; height: 8px; border-radius: 50%; background: #ff5f57; }
+  .shot .mbar b:nth-child(2) { background: #febc2e; } .shot .mbar b:nth-child(3) { background: #28c840; }
+  .shot .murl { margin-left: 8px; flex: 1; background: #0a0c10; border-radius: 5px; font-size: 10px; color: #7d8696; padding: 3px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* live preview: the real sample page at 4x size, scaled to 25% so it fits any card width */
+  .view { position: relative; aspect-ratio: 16/11; overflow: hidden; background: #fff; }
+  .view iframe { position: absolute; top: 0; left: 0; width: 400%; height: 400%; border: 0; transform: scale(.25); transform-origin: 0 0; pointer-events: none; }
+  .shot .chip { position: absolute; bottom: 10px; right: 10px; z-index: 1; font-size: 10px; font-weight: 800; letter-spacing: .1em; padding: 4px 8px; border-radius: 6px; background: var(--lime); color: var(--lime-ink); }
+  .ex:hover .shot { border-color: rgba(198,244,50,.35); }
+  
+  .ex h3 { margin: 16px 6px 4px; font-size: 18px; }
+  .ex p { margin: 0 6px 6px; color: var(--muted); font-size: 15px; }
+
+  /* about + cta */
+  .cta {
+    position: relative; overflow: hidden; border-radius: 28px; padding: 72px 56px;
+    background: radial-gradient(circle at 85% 0%, rgba(139,123,255,.32), transparent 50%),
+                radial-gradient(circle at 0% 100%, rgba(198,244,50,.16), transparent 45%),
+                var(--bg-2);
+    border: 1px solid var(--line);
+    display: grid; grid-template-columns: 1.3fr .7fr; gap: 40px; align-items: center;
+  }
+  .cta h2 { margin-bottom: 14px; }
+  .cta p { color: var(--muted); margin: 0; font-size: 18px; max-width: 560px; }
+  .cta .side { text-align: right; }
+  .cta .mail { display: block; margin-top: 14px; color: var(--muted); font-size: 14px; }
+  .avatar { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+  .avatar i { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, var(--lime), var(--violet)); display: grid; place-items: center; font-style: normal; font-weight: 900; color: var(--lime-ink); font-size: 20px; }
+  .avatar b { display: block; }
+  .avatar span { color: var(--muted); font-size: 14px; }
+
+  footer { padding: 36px 0 44px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--text); }
+
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .browser { transform: none; }
+    .float { right: 10px; }
+    .bento { grid-template-columns: 1fr; }
+    .t-a, .t-b, .t-c, .t-d { grid-column: auto; }
+    .steps, .prices, .examples { grid-template-columns: 1fr; }
+    .plan.hot { transform: none; }
+    .cta { grid-template-columns: 1fr; padding: 48px 28px; }
+    .cta .side { text-align: left; }
+    nav a:not(.nav-cta) { display: none; }
+    section { padding: 76px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .track { animation: none; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#"><span class="logo-mark">N</span><span>N0153<span class="dot">.dev</span></span></a>
+    <nav>
+      <a href="#included">What's included</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a class="nav-cta" href="#contact">Free mock-up</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="grid-bg"></div>
+    <div class="wrap">
+      <div>
+        <div class="pill"><i></i>Taking new projects · Cambridgeshire</div>
+        <h1>Your business, <span class="grad">online properly.</span> Done for you.</h1>
+        <p class="lead">I build, host and look after fast, modern websites for local businesses. See a free mock-up of your homepage first, and pay nothing if you don't love it.</p>
+        <div class="btns">
+          <a class="btn" href="mailto:n0153dev@gmail.com?subject=Website%20mock-up%20request">Get your free mock-up <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="#pricing">See prices</a>
+        </div>
+        <ul class="checks">
+          <li>Free homepage mock-up</li>
+          <li>Changes by email</li>
+          <li>Cancel any month</li>
+        </ul>
+      </div>
+
+      <div class="mock-wrap">
+        <div class="browser" aria-hidden="true">
+          <div class="bar"><b></b><b></b><b></b><div class="url">🔒 yourbusiness.co.uk</div></div>
+          <div class="site">
+            <div class="site-hero">
+              <small>EST. CAMBRIDGESHIRE</small>
+              <h4>The Market Barber</h4>
+              <p>Walk-ins welcome · Tue–Sat 9–6</p>
+              <span class="site-btn">Book a cut</span>
+            </div>
+            <div class="site-body">
+              <div><strong>£18</strong>Classic cut</div>
+              <div><strong>£12</strong>Beard trim</div>
+              <div><strong>£24</strong>Cut &amp; beard</div>
+            </div>
+          </div>
+        </div>
+        <div class="float" aria-hidden="true"><i>✓</i><div>Site is live<span>on your own domain</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip" aria-hidden="true">
+    <div class="track">
+      <span>Barbers</span><span>Cafés</span><span>Plumbers</span><span>Electricians</span><span>Cleaners</span><span>Salons</span><span>Takeaways</span><span>Dog groomers</span><span>Builders</span><span>Tutors</span>
+      <span>Barbers</span><span>Cafés</span><span>Plumbers</span><span>Electricians</span><span>Cleaners</span><span>Salons</span><span>Takeaways</span><span>Dog groomers</span><span>Builders</span><span>Tutors</span>
+    </div>
+  </div>
+
+  <section class="light" id="included">
+    <div class="wrap">
+      <p class="kicker">What's included</p>
+      <h2>Not just a website.<br>The whole thing, handled.</h2>
+      <p class="sub">Website builders give you the tools. This gives you the finished site, plus someone to keep it running.</p>
+      <div class="bento">
+        <div class="tile t-a">
+          <div class="ico">⚡</div>
+          <h3>A fast, modern website</h3>
+          <p>Looks great on every phone. Your services, prices, opening hours, photos and contact details, all where customers expect them.</p>
+          <div class="phone-row"><div></div><div></div><div></div></div>
+        </div>
+        <div class="tile t-b">
+          <div class="ico">🌐</div>
+          <h3>Your own domain</h3>
+          <p>yourbusiness.co.uk, set up and registered in your name. It stays yours.</p>
+        </div>
+        <div class="tile t-c">
+          <div class="ico">📍</div>
+          <h3>Found on Google</h3>
+          <p>Built so Google can read it properly, and linked to your Google Business Profile and maps listing.</p>
+        </div>
+        <div class="tile t-d">
+          <div class="ico">🔒</div>
+          <h3>Hosting &amp; updates</h3>
+          <p>Secure HTTPS hosting, and new prices, photos or opening times whenever you need them. Just send an email.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2>Three steps. All by email.</h2>
+      <p class="sub">No meetings, no logins, no page builders to learn.</p>
+      <div class="steps">
+        <div class="step"><div class="num">01</div><h3>Tell me about your business</h3><p>Your business name, what you do, and any photos or a logo you already have.</p></div>
+        <div class="step"><span class="free">FREE</span><div class="num">02</div><h3>Get your mock-up</h3><p>Within a few days you'll get a link to a draft of your homepage. Ask for changes until you're happy.</p></div>
+        <div class="step"><div class="num">03</div><h3>Go live</h3><p>Pay once you're happy and the site goes live on your own domain. After that, I keep it running.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="light" id="pricing">
+    <div class="wrap">
+      <p class="kicker">Pricing</p>
+      <h2>Simple, honest prices.</h2>
+      <p class="sub">One-off build, then an optional monthly plan. No long contracts, no surprises.</p>
+      <div class="prices">
+        <div class="plan">
+          <div class="name">Starter</div>
+          <div class="price">£250</div>
+          <p>A one-page site with everything a customer needs.</p>
+          <ul><li>Services, hours, map &amp; contact</li><li>Mobile friendly</li><li>Domain set-up</li></ul>
+          <a href="mailto:n0153dev@gmail.com?subject=Starter%20website">Get started</a>
+        </div>
+        <div class="plan hot">
+          <span class="badge">MOST POPULAR</span>
+          <div class="name">Standard</div>
+          <div class="price">£400</div>
+          <p>Up to 5 pages for businesses with more to show.</p>
+          <ul><li>Everything in Starter</li><li>Gallery, prices &amp; about pages</li><li>Contact form</li></ul>
+          <a href="mailto:n0153dev@gmail.com?subject=Standard%20website">Get started</a>
+        </div>
+        <div class="plan">
+          <div class="name">Care plan</div>
+          <div class="price">£25<small> /month</small></div>
+          <p>Hosting, security and updates handled for you.</p>
+          <ul><li>Hosting &amp; HTTPS</li><li>Text &amp; photo changes by email</li><li>Cancel any month</li></ul>
+          <a href="mailto:n0153dev@gmail.com?subject=Care%20plan">Ask about it</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <p class="kicker">Sample designs</p>
+      <h2>Made to fit the business.</h2>
+      <p class="sub">Every site is designed around the business. Click a sample to see the full page.</p>
+      <div class="examples">
+        <a class="ex" href="samples/barber/index.html"><div class="shot"><div class="mbar"><b></b><b></b><b></b><span class="murl">🔒 themarketbarber.example</span></div><div class="view"><iframe src="samples/barber/index.html" loading="lazy" tabindex="-1" aria-hidden="true" title="The Market Barber preview"></iframe></div><span class="chip">SAMPLE</span></div><h3>Barber shop →</h3><p>Price list, gallery, reviews, opening hours.</p></a>
+        <a class="ex" href="samples/tech-store/index.html"><div class="shot"><div class="mbar"><b></b><b></b><b></b><span class="murl">🔒 byteandbolt.example</span></div><div class="view"><iframe src="samples/tech-store/index.html" loading="lazy" tabindex="-1" aria-hidden="true" title="Byte &amp; Bolt preview"></iframe></div><span class="chip">SAMPLE</span></div><h3>Tech repair store →</h3><p>Repair prices, refurbished stock, quote request.</p></a>
+        <a class="ex" href="samples/plumber/index.html"><div class="shot"><div class="mbar"><b></b><b></b><b></b><span class="murl">🔒 ousevalleyplumbing.example</span></div><div class="view"><iframe src="samples/plumber/index.html" loading="lazy" tabindex="-1" aria-hidden="true" title="Ouse Valley Plumbing preview"></iframe></div><span class="chip">SAMPLE</span></div><h3>Plumber / trades →</h3><p>Services, areas covered, quote form, emergency line.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top: 20px;">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <div class="avatar"><i>N</i><div><b>N0153</b><span>Independent web developer · Cambridgeshire</span></div></div>
+          <h2>Let's get your business online.</h2>
+          <p>I've been programming since 2014 and building websites for clients since 2016. You deal with me directly, not an agency.</p>
+        </div>
+        <div class="side">
+          <a class="btn" href="mailto:n0153dev@gmail.com?subject=Website%20mock-up%20request">Get your free mock-up <span class="arrow">→</span></a>
+          <span class="mail">n0153dev@gmail.com</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 N0153 · Cambridgeshire</span>
+    <span><a href="mailto:n0153dev@gmail.com">n0153dev@gmail.com</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

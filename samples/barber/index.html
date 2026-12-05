@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Market Barber – Cambridgeshire (sample design)</title>
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    --bg: #14110e;
+    --bg-2: #1d1915;
+    --cream: #f4ece1;
+    --muted: #b3a593;
+    --gold: #d9a95b;
+    --gold-2: #f0c983;
+    --line: rgba(244,236,225,.12);
+    --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--cream); font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.6; font-size: 17px; }
+  a { color: inherit; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  .sample { background: var(--gold); color: #1a140d; text-align: center; font-size: 13px; padding: 7px 12px; font-weight: 600; }
+  .sample a { font-weight: 800; }
+
+  header { position: sticky; top: 0; z-index: 10; background: rgba(20,17,14,.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+  .brand { font-family: var(--serif); font-size: 22px; font-weight: 700; text-decoration: none; letter-spacing: .01em; }
+  .brand em { color: var(--gold); font-style: italic; }
+  nav { display: flex; gap: 26px; align-items: center; }
+  nav a { text-decoration: none; color: var(--muted); font-size: 15px; }
+  nav a:hover { color: var(--cream); }
+  .book { background: var(--gold); color: #1a140d !important; padding: 10px 18px; border-radius: 4px; font-weight: 700; }
+
+  .hero { position: relative; min-height: 640px; display: flex; align-items: center; overflow: hidden;
+    background:
+      radial-gradient(ellipse at 75% 40%, rgba(217,169,91,.28), transparent 55%),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.02) 0 2px, transparent 2px 14px),
+      linear-gradient(160deg, #2a221b, #14110e 70%);
+  }
+  .pole { position: absolute; right: 9%; top: 50%; transform: translateY(-50%); width: 74px; height: 400px; border-radius: 40px; overflow: hidden;
+    background: repeating-linear-gradient(-45deg, #b8322b 0 22px, #f4ece1 22px 44px, #24457a 44px 66px, #f4ece1 66px 88px);
+    box-shadow: 0 0 0 10px #2a221b, 0 0 0 12px var(--gold), 0 40px 80px rgba(0,0,0,.6);
+  }
+  .pole::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.45), transparent 40%, rgba(255,255,255,.25) 55%, rgba(0,0,0,.45)); }
+  .hero > .wrap { width: 100%; }
+  .hero-text { position: relative; max-width: 640px; }
+  .est { letter-spacing: .3em; font-size: 13px; color: var(--gold); font-weight: 700; display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+  .est::before, .est::after { content: ""; height: 1px; width: 40px; background: var(--gold); }
+  h1 { font-family: var(--serif); font-size: clamp(48px, 7vw, 88px); line-height: .98; margin: 0 0 22px; font-weight: 700; letter-spacing: -.01em; }
+  h1 em { color: var(--gold-2); }
+  .hero p { color: var(--muted); font-size: 19px; max-width: 500px; margin: 0 0 34px; }
+  .btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn { display: inline-block; text-decoration: none; padding: 15px 28px; border-radius: 4px; font-weight: 700; letter-spacing: .02em; }
+  .btn-gold { background: var(--gold); color: #1a140d; }
+  .btn-gold:hover { background: var(--gold-2); }
+  .btn-line { border: 1px solid var(--line); }
+  .btn-line:hover { border-color: var(--gold); }
+  .facts { display: flex; gap: 36px; margin-top: 44px; flex-wrap: wrap; }
+  .facts b { display: block; font-family: var(--serif); font-size: 30px; color: var(--cream); }
+  .facts span { color: var(--muted); font-size: 14px; }
+
+  section { padding: 96px 0; }
+  .label { color: var(--gold); letter-spacing: .25em; font-size: 12px; font-weight: 700; text-transform: uppercase; margin: 0 0 12px; }
+  h2 { font-family: var(--serif); font-size: clamp(34px, 4.5vw, 52px); margin: 0 0 44px; line-height: 1.05; }
+
+  .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; }
+  .item { display: flex; align-items: baseline; gap: 12px; padding: 20px 0; border-bottom: 1px dashed var(--line); }
+  .item h3 { margin: 0; font-size: 19px; font-weight: 600; white-space: nowrap; }
+  .item small { display: block; color: var(--muted); font-size: 14px; font-weight: 400; }
+  .item .dots { flex: 1; border-bottom: 1px dotted rgba(244,236,225,.25); transform: translateY(-6px); }
+  .item .p { font-family: var(--serif); font-size: 24px; color: var(--gold-2); }
+
+  .gallery-sec { background: var(--bg-2); }
+  .gallery { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 220px 220px; gap: 14px; }
+  .g { border-radius: 6px; position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 16px; font-size: 13px; color: rgba(244,236,225,.85); }
+  .g:nth-child(1) { grid-row: span 2; background: radial-gradient(circle at 30% 30%, #6b5136, #2a2018 70%); }
+  .g:nth-child(2) { background: linear-gradient(135deg, #3d3128, #1f1913); }
+  .g:nth-child(3) { background: linear-gradient(135deg, #8a6a3f, #3a2c1d); }
+  .g:nth-child(4) { background: linear-gradient(135deg, #2a3442, #141a22); }
+  .g:nth-child(5) { background: linear-gradient(135deg, #5a2b26, #24130f); }
+  .g::before { content: "PHOTO"; position: absolute; top: 14px; left: 16px; font-size: 10px; letter-spacing: .2em; opacity: .5; }
+
+  .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .rev { border: 1px solid var(--line); border-radius: 6px; padding: 28px; background: rgba(255,255,255,.02); }
+  .stars { color: var(--gold); letter-spacing: 3px; margin-bottom: 12px; }
+  .rev p { margin: 0 0 16px; font-family: var(--serif); font-size: 19px; line-height: 1.45; }
+  .rev span { color: var(--muted); font-size: 14px; }
+
+  .visit { background: var(--bg-2); }
+  .visit .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: stretch; }
+  .hours { list-style: none; padding: 0; margin: 0 0 30px; }
+  .hours li { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .hours li.closed { color: var(--muted); }
+  .addr { color: var(--muted); margin: 0 0 28px; }
+  .addr b { color: var(--cream); display: block; font-size: 19px; }
+  .map { border-radius: 6px; min-height: 380px; position: relative; overflow: hidden; border: 1px solid var(--line);
+    background:
+      linear-gradient(90deg, transparent 48%, rgba(217,169,91,.18) 48% 52%, transparent 52%),
+      linear-gradient(0deg, transparent 58%, rgba(217,169,91,.12) 58% 61%, transparent 61%),
+      linear-gradient(25deg, transparent 30%, rgba(80,120,160,.25) 30% 36%, transparent 36%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 1px, transparent 1px 40px),
+      #1a1612;
+  }
+  .pin { position: absolute; left: 50%; top: 58%; transform: translate(-50%, -100%); text-align: center; }
+  .pin i { display: block; width: 26px; height: 26px; margin: 0 auto; background: var(--gold); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 0 0 8px rgba(217,169,91,.2); }
+  .pin span { display: inline-block; margin-top: 12px; background: var(--bg); border: 1px solid var(--line); padding: 6px 12px; border-radius: 4px; font-size: 13px; }
+
+  .final { text-align: center; padding: 110px 0; background: radial-gradient(ellipse at 50% 100%, rgba(217,169,91,.22), transparent 60%); }
+  .final h2 { margin-bottom: 18px; }
+  .final p { color: var(--muted); margin: 0 0 32px; }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 860px) {
+    nav a:not(.book) { display: none; }
+    .pole { display: none; }
+    .hero { min-height: 560px; }
+    .menu, .visit .wrap { grid-template-columns: 1fr; }
+    .reviews { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 160px); }
+    .g:nth-child(1) { grid-column: span 2; grid-row: auto; }
+    .item h3 { white-space: normal; }
+    section { padding: 72px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sample">Sample design for a fictional business, by <a href="../../index.html">N0153.dev</a></div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">The Market <em>Barber</em></a>
+    <nav>
+      <a href="#prices">Prices</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#visit">Find us</a>
+      <a class="book" href="#book">Book now</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="pole" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-text">
+        <div class="est">EST. CAMBRIDGESHIRE</div>
+        <h1>Sharp cuts.<br><em>Proper</em> shaves.</h1>
+        <p>A traditional barbershop on Market Square. Walk in or book ahead, grab a coffee, and leave looking your best.</p>
+        <div class="btns">
+          <a class="btn btn-gold" href="#book">Book an appointment</a>
+          <a class="btn btn-line" href="#prices">See prices</a>
+        </div>
+        <div class="facts">
+          <div><b>Tue–Sat</b><span>Walk-ins welcome</span></div>
+          <div><b>£18</b><span>Classic cut</span></div>
+          <div><b>3 chairs</b><span>Short waits</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="prices">
+    <div class="wrap">
+      <p class="label">Price list</p>
+      <h2>Cuts &amp; shaves</h2>
+      <div class="menu">
+        <div class="item"><h3>Classic cut<small>Scissor or clipper, finished with a hot towel</small></h3><span class="dots"></span><span class="p">£18</span></div>
+        <div class="item"><h3>Skin fade<small>Precision fade, any length on top</small></h3><span class="dots"></span><span class="p">£22</span></div>
+        <div class="item"><h3>Beard trim<small>Shape, line-up and beard oil</small></h3><span class="dots"></span><span class="p">£12</span></div>
+        <div class="item"><h3>Cut &amp; beard<small>The full works</small></h3><span class="dots"></span><span class="p">£28</span></div>
+        <div class="item"><h3>Hot towel shave<small>Traditional open-razor wet shave</small></h3><span class="dots"></span><span class="p">£20</span></div>
+        <div class="item"><h3>Kids' cut<small>Under 12s, Tue–Fri</small></h3><span class="dots"></span><span class="p">£13</span></div>
+        <div class="item"><h3>OAP cut<small>Tue–Thu</small></h3><span class="dots"></span><span class="p">£13</span></div>
+        <div class="item"><h3>Buzz cut<small>One length all over</small></h3><span class="dots"></span><span class="p">£12</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery-sec" id="gallery">
+    <div class="wrap">
+      <p class="label">The shop</p>
+      <h2>Have a look around</h2>
+      <div class="gallery">
+        <div class="g">The shop floor</div>
+        <div class="g">Skin fade</div>
+        <div class="g">Hot towel shave</div>
+        <div class="g">Beard work</div>
+        <div class="g">Products</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="label">Reviews</p>
+      <h2>What customers say</h2>
+      <div class="reviews">
+        <div class="rev"><div class="stars">★★★★★</div><p>"Best fade I've had in years. Friendly, quick, and never rushed."</p><span>Sample review</span></div>
+        <div class="rev"><div class="stars">★★★★★</div><p>"Took my lad for his first proper cut. Brilliant with kids."</p><span>Sample review</span></div>
+        <div class="rev"><div class="stars">★★★★★</div><p>"The hot towel shave is worth every penny. Proper old-school."</p><span>Sample review</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div>
+        <p class="label">Find us</p>
+        <h2>Opening hours</h2>
+        <ul class="hours">
+          <li class="closed"><span>Monday</span><span>Closed</span></li>
+          <li><span>Tuesday – Friday</span><span>9:00 – 18:00</span></li>
+          <li><span>Thursday late</span><span>until 20:00</span></li>
+          <li><span>Saturday</span><span>8:30 – 16:00</span></li>
+          <li class="closed"><span>Sunday</span><span>Closed</span></li>
+        </ul>
+        <p class="addr"><b>The Market Barber</b>Market Square, Cambridgeshire<br>Tel 01632 960 123</p>
+        <a class="btn btn-gold" href="#book">Get directions</a>
+      </div>
+      <div class="map" aria-label="Map placeholder">
+        <div class="pin"><i></i><span>The Market Barber</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" id="book">
+    <div class="wrap">
+      <p class="label">Book</p>
+      <h2>Ready for a fresh cut?</h2>
+      <p>Book online in under a minute, or just walk in.</p>
+      <a class="btn btn-gold" href="#">Book online</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© The Market Barber (fictional) · Cambridgeshire</span>
+    <span>Website by <a href="../../index.html">N0153.dev</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
